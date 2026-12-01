@@ -4,7 +4,8 @@
 **Disciplina:** Sinais e Sistemas – Prof. André Pinho (2º Semestre de 2026)
 
 ### Acesso Online (GitHub Pages — 100% no Navegador)
-- **Monitor ECG Interativo (60 FPS):** https://rlasmar-uff.github.io/ECG-Digital/
+- **Monitor ECG v1.0 (60–120 BPM · Relatórios 2–3):** https://rlasmar-uff.github.io/ECG-Digital/
+- **Monitor ECG v2.0 Paralela (Pós-Devolutiva · 60–100 BPM + SDNN):** https://rlasmar-uff.github.io/ECG-Digital/v2/
 - **Apresentação Animada (26 Slides · Aulas 1 a 16 · 09/12/2026):** https://rlasmar-uff.github.io/ECG-Digital/apresentacao/
 
 ### Equipe (ordem alfabética)
@@ -24,7 +25,11 @@ No PowerShell, dentro de `d:\sinais`:
 .\.venv\Scripts\python.exe server.py
 ```
 
-Depois abra no navegador: **http://localhost:8050** (ou a porta exibida no terminal, caso 8050 esteja ocupada).
+Depois abra no navegador:
+- **Versão v1.0 (60–120 BPM):** http://localhost:8050/
+- **Versão v2.0 paralela (pós-devolutiva · 60–100 BPM + SDNN):** http://localhost:8050/v2/
+- **Apresentação (26 slides):** http://localhost:8050/apresentacao/
+*(Ou use a porta exibida no terminal, caso 8050 esteja ocupada.)*
 
 **O que você pode fazer no site:**
 - **Enviar qualquer ECG seu** (botão **Enviar meu ECG** ou arrastando e soltando o arquivo em qualquer ponto da tela):
@@ -48,7 +53,8 @@ A pasta `docs/` já contém o site completo com o motor de Processamento Digital
    .\.venv\Scripts\python.exe build_gh_pages.py
    ```
 2. O repositório já está publicado em **GitHub Pages** (`Branch: main`, `Folder: /docs`):
-   - **Aplicação Web:** https://rlasmar-uff.github.io/ECG-Digital/
+   - **Aplicação Web v1.0:** https://rlasmar-uff.github.io/ECG-Digital/
+   - **Aplicação Web v2.0 (paralela, pós-devolutiva):** https://rlasmar-uff.github.io/ECG-Digital/v2/
    - **Slides da Apresentação:** https://rlasmar-uff.github.io/ECG-Digital/apresentacao/
 
 ---

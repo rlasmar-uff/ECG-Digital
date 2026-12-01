@@ -634,6 +634,10 @@ def download_demo_csv() -> FileResponse:
 if WEB_DIR.exists():
     app.mount("/static", StaticFiles(directory=str(WEB_DIR)), name="static")
 
+WEB_V2_DIR = BASE_DIR / "web_v2"
+if WEB_V2_DIR.exists():
+    app.mount("/v2", StaticFiles(directory=str(WEB_V2_DIR), html=True), name="web_v2")
+
 SLIDES_DIR = BASE_DIR / "apresentacao"
 if SLIDES_DIR.exists():
     app.mount("/apresentacao", StaticFiles(directory=str(SLIDES_DIR), html=True), name="apresentacao")
@@ -678,6 +682,8 @@ if __name__ == "__main__":
     chosen_port = _pick_available_port(8050)
     print("=" * 76)
     print("CardioSignal DSP (Web App FastAPI + Canvas 60 FPS) — UFF Sinais e Sistemas")
-    print(f"Acesse no navegador: http://localhost:{chosen_port}")
+    print(f"Versão v1 (60–120 BPM · Rel. 2–3): http://localhost:{chosen_port}/")
+    print(f"Versão v2 (60–100 BPM + SDNN):     http://localhost:{chosen_port}/v2/")
+    print(f"Apresentação (26 slides):          http://localhost:{chosen_port}/apresentacao/")
     print("=" * 76)
     uvicorn.run("server:app", host="127.0.0.1", port=chosen_port, reload=False)

@@ -141,6 +141,20 @@ html, body {
   background: rgba(255, 255, 255, 0.22);
 }
 
+.topbar .btn-v2-switch {
+  background: rgba(20, 184, 166, 0.22);
+  color: #ccfbf1;
+  border-color: rgba(45, 212, 191, 0.65);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.topbar .btn-v2-switch:hover {
+  background: rgba(20, 184, 166, 0.36);
+  color: #ffffff;
+}
+
 .btn-apply {
   width: 100%;
   margin-top: 0.7rem;

@@ -1598,7 +1598,7 @@
         </div>
 
         <div class="eq-box crimson anim d3" style="font-size:12.4px;">
-          <strong>Insight clínico (Slides 22 &amp; 25):</strong> no Reg. 119, o BPM é <strong>65,5</strong>, mas \(\text{SDNN} = 359{,}5\text{ ms}\) denuncia o bigeminismo — confirmando a sugestão da <strong>devolutiva médica</strong>: adotar \(60\text{–}100\text{ BPM}\) em repouso e <strong>nunca rotular o ritmo como "normal" apenas pelo BPM</strong>!
+          <strong>Insight clínico (Slides 22 &amp; 25):</strong> no Reg. 119, o BPM é <strong>65,5</strong>, mas \(\text{SDNN} = 359{,}5\text{ ms}\) denuncia o bigeminismo — motivo pelo qual já publicamos a <strong>versão v2 em paralelo</strong> (<code>/v2/</code>) adotando \(60\text{–}100\text{ BPM}\) em repouso e <strong>nunca rotulando “Ritmo Normal” só pelo BPM</strong>!
         </div>
       </div>
       <div class="slide-footer">
@@ -1910,21 +1910,21 @@
           </div>
 
           <div class="card card-accent-amber anim d2">
-            <h3>3 Sugestões de Melhoria Incorporadas ao Ciclo</h3>
-            <div class="eq-box navy" style="padding:7px 11px; font-size:clamp(11px, 0.92vw, 13px);">
-              <strong>1. Faixa de repouso \(60\text{–}100\text{ BPM}\) (adultos):</strong> refinar a faixa inicial da entrevista (\(60\text{–}120\text{ BPM}\), Rel. 2–3) para o padrão normativo de repouso, aumentando a sensibilidade a taquicardias sinusais leves (\(100\text{–}120\text{ BPM}\)).
+            <h3>3 Sugestões da Devolutiva → Versão v2 em Paralelo!</h3>
+            <div class="eq-box navy" style="padding:7px 11px; font-size:clamp(11px, 0.91vw, 12.8px);">
+              <strong style="color:var(--green);">✓ [Feito na v2]</strong> <strong>1. Repouso \(60\text{–}100\text{ BPM}\) (adultos):</strong> implementado em <code>/v2/</code> preservando a v1 (\(60\text{–}120\text{ BPM}\)) em <code>/</code> para comparação direta; amplia sensibilidade a taquicardias leves (\(100\text{–}120\text{ BPM}\)).
             </div>
-            <div class="eq-box crimson" style="padding:7px 11px; font-size:clamp(11px, 0.92vw, 13px);">
-              <strong>2. Não rotular “Ritmo Normal” só pela FC:</strong> converge 100% com o Reg. 119 (\(65{,}5\text{ BPM}\) com \(\text{SDNN} = 359{,}5\text{ ms}\)!) \(\Rightarrow\) adotar rótulo <em>“FC na Faixa de Referência”</em> + SDNN + revisão médica.
+            <div class="eq-box crimson" style="padding:7px 11px; font-size:clamp(11px, 0.91vw, 12.8px);">
+              <strong style="color:var(--green);">✓ [Feito na v2]</strong> <strong>2. Não rotular “Ritmo Normal” só pela FC:</strong> na v2, Reg. 119 (\(66{,}1\text{ BPM}\), \(\text{SDNN} = 256{,}9\text{ ms}\)) vira alerta âmbar <em>“Ritmo Irregular · SDNN”</em> e \(60\text{–}100\) exibe <em>“FC na Faixa de Repouso”</em> + revisão morfológica!
             </div>
-            <div class="eq-box" style="padding:7px 11px; font-size:clamp(11px, 0.92vw, 13px);">
-              <strong>3. Expandir para 12 derivações simultâneas:</strong> aplicar o mesmo motor LIT fase zero + Pan-Tompkins às 12 derivações para análise topográfica completa (ondas P/T e segmento ST).
+            <div class="eq-box" style="padding:7px 11px; font-size:clamp(11px, 0.91vw, 12.8px);">
+              <strong style="color:var(--navy);">↗ [Próximo passo]</strong> <strong>3. Expandir para 12 derivações:</strong> a base MIT-BIH possui 2 canais; estender o motor LIT fase zero a 12 derivações simultâneas fica no roadmap evolutivo.
             </div>
           </div>
         </div>
 
         <div class="eq-box navy anim d3" style="text-align:center; font-size:clamp(11px, 0.94vw, 13.2px); padding:7px 12px;">
-          <strong>Fechamento do Ciclo Extensionista:</strong> Entrevista (Rel. 2) \(\to\) Requisitos DSP (Rel. 3) \(\to\) Produto Validado (\(99{,}44\%\) F1) \(\to\) <strong>Devolutiva Clínica Real (Rel. 4)</strong> · Alinhado ao achado da AHA 2026 (Slide 02)!
+          <strong>Ciclo Extensionista Completo:</strong> Entrevista (Rel. 2) \(\to\) DSP (Rel. 3) \(\to\) v1 Validada (\(99{,}44\%\) F1) \(\to\) <strong>Devolutiva Clínica</strong> \(\to\) <strong>v2 em Paralelo (<code>/v2/</code>)</strong>!
         </div>
       </div>
       <div class="slide-footer">
@@ -1953,34 +1953,38 @@
                 <h3 style="margin-bottom:3px;">Roteiro da Demonstração em Sala</h3>
                 <ul style="gap:4px;">
                   <li><strong>1. Fase Zero ao vivo (Reg. 105):</strong> ligar/desligar Notch \(60\text{ Hz}\) e Butterworth \(0{,}5\text{–}40\text{ Hz}\) + <em>Sobreposição Direta</em>.</li>
-                  <li><strong>2. Monitor 60 FPS:</strong> arrastar, dar zoom e acionar <strong>▶ Reproduzir (\(25\text{ mm/s}\))</strong>.</li>
-                  <li><strong>3. Anomalias em 1 clique:</strong> <code>231</code> (Bradicardia), <code>119</code> (\(\text{SDNN} = 359{,}5\text{ ms}\)) e <code>209</code> (Taquicardia \(162\text{ BPM}\)).</li>
+                  <li><strong>2. Monitor 60 FPS &amp; Anomalias:</strong> <strong>▶ Reproduzir (\(25\text{ mm/s}\))</strong> + casos <code>231</code> (Bradi), <code>119</code> (PVCs) e <code>209</code> (Taqui).</li>
+                  <li><strong>3. Comparação v1 × v2 em 1 clique:</strong> abrir <strong>v2 (<code>/v2/</code>)</strong> no Reg. <code>119</code> (\(60\text{–}100\text{ BPM}\) + alerta âmbar SDNN sem “Ritmo Normal”).</li>
                   <li><strong>4. Upload no navegador:</strong> importar <code>exemplo_ruidoso_mitbih.csv</code> e testar um <code>.pdf</code> (alerta automático).</li>
                 </ul>
               </div>
 
-              <div class="live-ecg-strip anim d3" style="height:64px;">
+              <div class="live-ecg-strip anim d3" style="height:60px;">
                 <canvas id="demoEcgCanvas"></canvas>
                 <div class="strip-hud"><span class="live-dot"></span> TAQUICARDIA DEMO · REG. 209</div>
                 <div class="strip-bpm" style="color:#FCA5A5;">162 BPM</div>
               </div>
 
-              <div class="anim d4" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-                <a class="cta-btn" href="https://rlasmar-uff.github.io/ECG-Digital/" target="_blank" rel="noopener">
-                  🫀 Abrir Monitor ECG no GitHub Pages ↗
+              <div class="anim d4" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <a class="cta-btn" href="https://rlasmar-uff.github.io/ECG-Digital/" target="_blank" rel="noopener" style="padding:8px 13px; font-size:clamp(11.5px, 0.95vw, 13.5px);">
+                  🫀 Abrir v1 (60–120) ↗
                 </a>
-                <a class="cta-btn-outline" href="https://github.com/rlasmar-uff/ECG-Digital" target="_blank" rel="noopener">
-                  Código no GitHub ↗
+                <a class="cta-btn" href="https://rlasmar-uff.github.io/ECG-Digital/v2/" target="_blank" rel="noopener" style="background:var(--teal); padding:8px 13px; font-size:clamp(11.5px, 0.95vw, 13.5px);">
+                  ⚡ Abrir v2 (60–100 + SDNN) ↗
+                </a>
+                <a class="cta-btn-outline" href="https://github.com/rlasmar-uff/ECG-Digital" target="_blank" rel="noopener" style="padding:7px 12px; font-size:clamp(11.5px, 0.95vw, 13.5px);">
+                  GitHub ↗
                 </a>
               </div>
             </div>
 
-            <div class="anim-scale" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:13px;">
+            <div class="anim-scale" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:12px;">
               <a href="https://rlasmar-uff.github.io/ECG-Digital/" target="_blank" rel="noopener" class="qr-box" title="Abrir https://rlasmar-uff.github.io/ECG-Digital/">
-                <img src="./figuras/qrcode_app.png" alt="QR Code para https://rlasmar-uff.github.io/ECG-Digital/" style="width:clamp(146px, 14.8vw, 200px); height:auto; display:block;" />
+                <img src="./figuras/qrcode_app.png" alt="QR Code para https://rlasmar-uff.github.io/ECG-Digital/" style="width:clamp(142px, 14.4vw, 194px); height:auto; display:block;" />
               </a>
-              <span class="mono" style="font-size:11.5px; font-weight:700; color:var(--teal); text-align:center;">
-                https://rlasmar-uff.github.io/ECG-Digital/
+              <span class="mono" style="font-size:11px; font-weight:700; color:var(--teal); text-align:center; line-height:1.35;">
+                v1: https://rlasmar-uff.github.io/ECG-Digital/<br/>
+                v2: https://rlasmar-uff.github.io/ECG-Digital/v2/
               </span>
               <p style="font-size:12px; color:#334155; text-align:center; line-height:1.35;">
                 Escaneie para testar no celular (100% no navegador).<br/>

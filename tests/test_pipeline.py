@@ -173,12 +173,15 @@ def test_no_health_professional_names_in_project_artifacts() -> None:
         Path("README.md"),
         *Path("src").glob("*.py"),
         *Path("web").glob("*.*"),
+        *Path("web_v2").glob("*.*"),
         *Path("docs").glob("*.*"),
+        *Path("docs/v2").glob("*.*"),
         Path("apresentacao/index.html"),
         Path("docs/apresentacao/index.html"),
         *Path("outputs").glob("*.csv"),
         *Path("outputs").glob("*.txt"),
         Path("relatorio4/main.tex"),
+        Path("guia_grupo/main.tex"),
     ]
     for fpath in files_to_check:
         if fpath.exists():
@@ -195,14 +198,29 @@ def test_fastapi_webapp_endpoints_and_uploads() -> None:
 
     client = TestClient(app)
 
-    # 1) HTML, favicon, assets relativos e metadados
+    # 1) HTML v1 + v2 paralela, favicon, assets relativos e metadados
     r_idx = client.get("/")
     assert r_idx.status_code == 200
     assert "ecgCanvas" in r_idx.text
     assert "🫀" in r_idx.text
+    assert "60–120 BPM" in r_idx.text
+    assert './v2/' in r_idx.text
     assert client.get("/styles.css").status_code == 200
     assert client.get("/dsp_engine.js").status_code == 200
     assert client.get("/app.js").status_code == 200
+
+    # 1b) Versão v2 paralela (/v2/) pós-devolutiva clínica (60–100 BPM + SDNN)
+    r_v2 = client.get("/v2/", follow_redirects=True)
+    assert r_v2.status_code == 200
+    assert "v2.0" in r_v2.text
+    assert "60–100 BPM" in r_v2.text
+    assert "RITMO NORMAL" not in r_v2.text
+    assert "../dsp_engine.js" in r_v2.text
+    assert client.get("/v2/styles.css").status_code == 200
+    r_v2_js = client.get("/v2/app.js")
+    assert r_v2_js.status_code == 200
+    assert "classifyClinicalV2" in r_v2_js.text
+    assert "../data" in r_v2_js.text
 
     r_meta = client.get("/api/meta")
     assert r_meta.status_code == 200
@@ -264,6 +282,24 @@ def test_fastapi_webapp_endpoints_and_uploads() -> None:
     assert r_png.status_code == 200
     assert r_png.headers["content-type"] == "image/png"
     assert len(r_png.content) > 10_000
+
+
+def test_v1_and_v2_docs_stay_synced_with_sources() -> None:
+    """Garante paridade entre web/, web_v2/, apresentacao/ e a publicação estática em docs/."""
+    pairs = [
+        (Path("web/index.html"), Path("docs/index.html")),
+        (Path("web/styles.css"), Path("docs/styles.css")),
+        (Path("web/app.js"), Path("docs/app.js")),
+        (Path("web/dsp_engine.js"), Path("docs/dsp_engine.js")),
+        (Path("web_v2/index.html"), Path("docs/v2/index.html")),
+        (Path("web_v2/styles.css"), Path("docs/v2/styles.css")),
+        (Path("web_v2/app.js"), Path("docs/v2/app.js")),
+        (Path("apresentacao/index.html"), Path("docs/apresentacao/index.html")),
+    ]
+    for src, dst in pairs:
+        assert src.exists(), f"Origem ausente: {src}"
+        assert dst.exists(), f"Destino docs/ ausente: {dst}"
+        assert src.read_bytes() == dst.read_bytes(), f"Dessincronizado: {src} != {dst}"
 
 
 def test_streamlit_app_renders_without_exceptions() -> None:

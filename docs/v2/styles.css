@@ -1,0 +1,154 @@
+/* Estilos específicos da Versão v2.0 (Pós-Devolutiva Clínica — 60–100 BPM + SDNN)
+ * Carregado sobre ../styles.css para manter identidade visual coerente e diferenciar v1 ↔ v2.
+ */
+
+.topbar-v2 {
+  border-bottom: 3px solid #14b8a6;
+}
+
+.pulse-mark-v2 {
+  color: #5eead4;
+  border-color: rgba(94, 234, 212, 0.35);
+  background: rgba(20, 184, 166, 0.16);
+}
+
+.title-with-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.version-badge-v2 {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.22);
+  color: #99f6e4;
+  border: 1px solid rgba(45, 212, 191, 0.55);
+}
+
+.topbar .btn-v1-switch {
+  background: rgba(255, 255, 255, 0.10);
+  color: #e2e8f0;
+  border-color: rgba(255, 255, 255, 0.32);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.topbar .btn-v1-switch:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* Mantém o grande número BPM alinhado à direita do banner v2 em telas largas */
+.app-v2 .triage-main {
+  flex: 1 1 540px;
+  min-width: 0;
+}
+
+.app-v2 .triage-bpm {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+@media (min-width: 960px) {
+  .app-v2 .triage-banner {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Destaque da nota clínica no banner de triagem v2 */
+.triage-disclaimer {
+  margin: 0.25rem 0 0 0;
+  font-size: 0.74rem;
+  color: #475569;
+  font-style: italic;
+}
+
+/* Painel lateral de evolução clínica v2 */
+.panel-clinical-v2 {
+  border-left: 3px solid #0f766e;
+  background: #f8fafc;
+}
+
+.badge-v2-tag {
+  background: #ccfbf1;
+  color: #115e59;
+  border: 1px solid #99f6e4;
+}
+
+.v2-checklist {
+  list-style: none;
+  margin: 0.35rem 0 0.55rem 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  font-size: 0.78rem;
+  color: #334155;
+  line-height: 1.38;
+}
+
+.v2-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.38rem;
+}
+
+.chk-ok {
+  color: #15803d;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.chk-next {
+  color: #0369a1;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.v2-clinical-note {
+  margin: 0;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.74rem;
+  color: #475569;
+  line-height: 1.36;
+}
+
+/* Pills na tabela comparativa v1 vs v2 (Aba 4) */
+.tbl-pill {
+  display: inline-block;
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 0.14rem 0.45rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.tbl-pill-ok {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.tbl-pill-warn {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.tbl-pill-alert {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.tbl-v1-muted {
+  color: #64748b;
+  font-size: 0.78rem;
+}

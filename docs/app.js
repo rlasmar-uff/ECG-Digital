@@ -209,7 +209,8 @@
 
     renderValidationTables();
     bindEvents();
-    await loadMitBih("105");
+    const urlRec = new URLSearchParams(window.location.search).get("record");
+    await loadMitBih(urlRec && shortLabels[urlRec] ? urlRec : "105");
   }
 
   function highlightActivePreset(recordId) {

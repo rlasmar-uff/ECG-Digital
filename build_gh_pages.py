@@ -37,8 +37,10 @@ from src.plotting import (
 )
 
 WEB_DIR = BASE_DIR / "web"
+WEB_V2_DIR = BASE_DIR / "web_v2"
 SLIDES_DIR = BASE_DIR / "apresentacao"
 DOCS_DIR = BASE_DIR / "docs"
+DOCS_V2_DIR = DOCS_DIR / "v2"
 DOCS_DATA_DIR = DOCS_DIR / "data"
 DOCS_SLIDES_DIR = DOCS_DIR / "apresentacao"
 DOCS_SLIDES_FIG_DIR = DOCS_SLIDES_DIR / "figuras"
@@ -48,9 +50,14 @@ def main() -> None:
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     DOCS_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 1) Copia arquivos estáticos do frontend
+    # 1) Copia arquivos estáticos do frontend v1 (intacto) e v2 (paralelo pós-devolutiva)
     for fname in ("index.html", "styles.css", "app.js", "dsp_engine.js"):
         shutil.copy2(WEB_DIR / fname, DOCS_DIR / fname)
+    if WEB_V2_DIR.exists():
+        DOCS_V2_DIR.mkdir(parents=True, exist_ok=True)
+        for fname in ("index.html", "styles.css", "app.js"):
+            if (WEB_V2_DIR / fname).exists():
+                shutil.copy2(WEB_V2_DIR / fname, DOCS_V2_DIR / fname)
     (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
     # 1b) Copia apresentação interativa + figuras 16:9 + QR Code para docs/apresentacao/
