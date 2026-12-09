@@ -496,7 +496,7 @@ def gen_fft_slides(res_105) -> None:
     ax_l.legend(loc="lower right", frameon=True, facecolor="white")
 
     fc_n, rdb_n, fdb_n = _bin_spectrum(freqs, raw_p, flt_p, 55.0, 65.0, 0.06)
-    ax_n.axvspan(59.0, 61.0, color="#FCA5A5", alpha=0.35, label="Faixa Notch (59–61 Hz)")
+    ax_n.axvspan(59.0, 61.0, color="#FCA5A5", alpha=0.35, label="Notch (59–61 Hz)")
     ax_n.axvline(60.0, color="#DC2626", linestyle="--", lw=1.8)
     ax_n.plot(fc_n, rdb_n, color="#64748B", lw=1.8, label="Antes (Bruto)")
     ax_n.plot(fc_n, fdb_n, color=TRACE_FILT_COLOR, lw=2.5, label="Depois (Filtrado)")
@@ -505,7 +505,7 @@ def gen_fft_slides(res_105) -> None:
     ax_n.set_ylabel("Potência Espectral (dB re mV²)", fontweight="bold")
     ax_n.set_title("Zoom 2 · Rede Elétrica (60 Hz) → −99,99%", loc="left", color="#B91C1C")
     ax_n.grid(True, linestyle=":", alpha=0.55)
-    ax_n.legend(loc="lower right", frameon=True, facecolor="white")
+    ax_n.legend(loc="upper right", fontsize=10.0, frameon=True, facecolor="white", framealpha=0.96)
 
     fig.tight_layout()
     fig.savefig(SLIDE_FIG_DIR / "slide_fft_bandas_zoom.png", dpi=240)

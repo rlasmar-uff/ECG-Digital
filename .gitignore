@@ -14,3 +14,7 @@ relatorio4/
 relatorio4_overleaf.zip
 guia_grupo/
 slides_aulas/
+
+# Exames de ECG escaneados localmente (nunca publicar em repositório/GitHub Pages)
+exames_scaneados/
+docs/scan/
