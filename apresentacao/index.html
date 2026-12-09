@@ -738,6 +738,22 @@
     }
     .controls button:hover { background: rgba(255, 255, 255, 0.28); }
 
+    /* Oculta controles automaticamente em tela cheia (botão, tecla F ou F11) */
+    :fullscreen .controls,
+    :-webkit-full-screen .controls,
+    body.is-fullscreen .controls {
+      display: none !important;
+    }
+    :fullscreen .slide-footer .mono,
+    :-webkit-full-screen .slide-footer .mono,
+    body.is-fullscreen .slide-footer .mono {
+      padding-right: 0 !important;
+    }
+    @media (display-mode: fullscreen) {
+      .controls { display: none !important; }
+      .slide-footer .mono { padding-right: 0 !important; }
+    }
+
     /* Gaveta de Roteiro (tecla N) */
     .notes-drawer {
       position: fixed;
@@ -2635,6 +2651,19 @@
           else document.exitFullscreen().catch(() => {});
         }
       });
+
+      function syncFullscreenState() {
+        const isFs = Boolean(
+          document.fullscreenElement ||
+          document.webkitFullscreenElement ||
+          (window.innerHeight >= screen.height - 2 && window.innerWidth >= screen.width - 2)
+        );
+        document.body.classList.toggle("is-fullscreen", isFs);
+      }
+      document.addEventListener("fullscreenchange", syncFullscreenState);
+      document.addEventListener("webkitfullscreenchange", syncFullscreenState);
+      window.addEventListener("resize", syncFullscreenState);
+      syncFullscreenState();
 
       const initialSlide = parseInt((window.location.hash || "").replace("#", ""), 10);
       show(Number.isFinite(initialSlide) && initialSlide >= 1 ? initialSlide : 1);
